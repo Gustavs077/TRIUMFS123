@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Deju klubs Triumfs — profesionālas deju nodarbības Ogrē. Bērni, pusaudži, pieaugušie. Sporta dejas, salsa, hip-hop, austrumu dejas un vēl vairāk."/>
+<title>Triumfs — Deju Klubs Ogrē</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --burg:#1E0A12;
+  --burg2:#2D1020;
+  --burg3:#3D1830;
+  --crim:#D4144A;
+  --crim2:#FF1F5A;
+  --gold:#C9933A;
+  --goldl:#E0B060;
+  --cream:#F0E6D3;
+  --cream2:#FAF7F2;
+  --cream3:#E8DCC8;
+  --ink:#1A0A10;
+  --muted:#7A5060;
+  --rule:rgba(212,20,74,.15);
+  --fd:'Playfair Display',Georgia,serif;
+  --fb:'Nunito',system-ui,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --max:1160px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--fb);background:var(--cream2);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:clamp(16px,4.5vw,56px)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--fb);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:13px 28px;border-radius:4px;border:2px solid transparent;cursor:pointer;transition:all .25s var(--ease);white-space:nowrap}
+.btn-crim{background:var(--crim);color:#fff;border-color:var(--crim)}
+.btn-crim:hover{background:var(--crim2);border-color:var(--crim2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,20,74,.3)}
+.btn-outline-cream{background:transparent;color:var(--cream);border-color:rgba(240,230,211,.4)}
+.btn-outline-cream:hover{background:rgba(240,230,211,.1);border-color:var(--cream)}
+.btn-outline-dark{background:transparent;color:var(--burg);border-color:var(--burg)}
+.btn-outline-dark:hover{background:var(--burg);color:var(--cream)}
+.btn-gold{background:var(--gold);color:var(--burg);border-color:var(--gold);font-weight:700}
+.btn-gold:hover{background:var(--goldl);border-color:var(--goldl);transform:translateY(-2px)}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;padding-block:16px;transition:background .35s var(--ease),padding .35s}
+.nav.scrolled{background:rgba(30,10,18,.95);backdrop-filter:blur(16px);padding-block:10px;box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav-logo{display:flex;flex-direction:column;line-height:1}
+.nav-logo-main{font-family:var(--fd);font-style:italic;font-size:1.5rem;font-weight:700;color:var(--cream);letter-spacing:.04em}
+.nav-logo-sub{font-size:.55rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--crim);margin-top:1px}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{font-size:.72rem;font-weight:600;color:rgba(240,230,211,.72);padding:7px 11px;border-radius:4px;letter-spacing:.06em;text-transform:uppercase;transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--cream);background:rgba(255,255,255,.07)}
+.nav-links .nav-cta{background:var(--crim);color:#fff;margin-left:6px;padding:8px 18px}
+.nav-links .nav-cta:hover{background:var(--crim2)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--cream);border-radius:2px;transition:all .25s var(--ease)}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* ── HERO ── */
+.hero{min-height:100svh;background:var(--burg);display:flex;align-items:flex-end;position:relative;overflow:hidden;padding-bottom:clamp(60px,8vw,100px)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.35}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,10,18,.95) 0%,rgba(30,10,18,.7) 50%,rgba(30,10,18,.4) 100%)}
+.hero-slash{position:absolute;top:0;right:0;width:40%;height:100%;background:linear-gradient(135deg,transparent 0%,rgba(212,20,74,.08) 50%,rgba(212,20,74,.15) 100%);clip-path:polygon(20% 0,100% 0,100% 100%,0% 100%);pointer-events:none}
+.hero-content{position:relative;z-index:2;padding-top:120px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--crim);margin-bottom:20px;opacity:0;animation:fadeUp .7s .2s var(--ease) forwards}
+.hero-eyebrow::before{content:'';width:28px;height:1px;background:var(--crim)}
+.hero h1{font-family:var(--fd);font-weight:700;font-size:clamp(3rem,8vw,7.5rem);line-height:1.0;letter-spacing:-.02em;color:var(--cream);margin-bottom:8px;opacity:0;animation:fadeUp .8s .35s var(--ease) forwards}
+.hero h1 em{font-style:italic;color:var(--crim);display:block}
+.hero-tagline{font-family:var(--fd);font-style:italic;font-size:clamp(1.1rem,2.5vw,1.8rem);font-weight:400;color:rgba(240,230,211,.6);margin-bottom:28px;opacity:0;animation:fadeUp .8s .5s var(--ease) forwards}
+.hero-desc{font-size:clamp(.9rem,1.3vw,1.05rem);font-weight:300;color:rgba(240,230,211,.65);max-width:500px;line-height:1.8;margin-bottom:36px;opacity:0;animation:fadeUp .8s .65s var(--ease) forwards}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .8s var(--ease) forwards}
+.hero-stats{position:absolute;bottom:0;left:0;right:0;z-index:3;border-top:1px solid rgba(212,20,74,.2);background:rgba(20,6,12,.8);backdrop-filter:blur(10px)}
+.hero-stats-in{display:flex;flex-wrap:wrap}
+.hstat{flex:1;min-width:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 12px;border-right:1px solid rgba(212,20,74,.15);text-align:center}
+.hstat:last-child{border-right:none}
+.hstat strong{font-family:var(--fd);font-size:clamp(1.5rem,2.5vw,2rem);font-weight:700;color:var(--crim);line-height:1;margin-bottom:3px}
+.hstat span{font-size:.65rem;color:rgba(240,230,211,.45);letter-spacing:.06em;text-transform:uppercase}
+
+/* ── SECTION SHARED ── */
+.section{padding-block:clamp(72px,9vw,112px)}
+.lbl{font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--crim);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.lbl::before{content:'';width:22px;height:2px;background:var(--crim);border-radius:2px}
+.lbl-gold{color:var(--gold)}
+.lbl-gold::before{background:var(--gold)}
+.lbl-cream{color:var(--cream)}
+.lbl-cream::before{background:var(--cream)}
+.h2{font-family:var(--fd);font-weight:700;font-size:clamp(1.9rem,4vw,3.4rem);line-height:1.1;color:var(--burg)}
+.h2 em{font-style:italic;color:var(--crim)}
+.h2-light{color:var(--cream)}
+.h2-light em{color:var(--goldl)}
+.body-p{font-size:clamp(.88rem,1.2vw,.98rem);font-weight:400;color:var(--muted);line-height:1.85;margin-bottom:14px}
+
+/* ── PAR MUMS ── */
+.about-section{background:var(--cream2)}
+.about-intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center;margin-bottom:clamp(52px,7vw,80px)}
+.about-img{border-radius:6px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.about-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.about-img:hover img{transform:scale(1.04)}
+.about-badge{position:absolute;bottom:20px;left:20px;background:var(--crim);color:#fff;padding:14px 18px;border-radius:4px;text-align:center}
+.about-badge strong{display:block;font-family:var(--fd);font-size:2rem;font-weight:700;line-height:1}
+.about-badge span{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.why-card{background:var(--cream3);border-radius:6px;padding:24px 22px;border-top:3px solid var(--crim);transition:transform .25s var(--ease),box-shadow .25s}
+.why-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(30,10,18,.1)}
+.why-icon{font-size:1.4rem;color:var(--crim);margin-bottom:12px}
+.why-card h4{font-family:var(--fd);font-size:1rem;font-weight:600;color:var(--burg);margin-bottom:7px}
+.why-card p{font-size:.84rem;color:var(--muted);line-height:1.7}
+
+/* ── OFFER / SERVICES ── */
+.offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:start}
+.offer-list{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+.offer-item{display:flex;align-items:center;gap:12px;padding:13px 16px;background:var(--cream3);border-radius:4px;font-size:.9rem;font-weight:500;color:var(--ink);transition:background .2s,transform .2s}
+.offer-item:hover{background:var(--cream);transform:translateX(4px)}
+.offer-item i{color:var(--crim);width:18px;text-align:center;font-size:.9rem}
+.extra-card{background:var(--burg);border-radius:6px;padding:28px 26px;margin-top:20px}
+.extra-card h4{font-family:var(--fd);font-style:italic;font-size:1.2rem;color:var(--cream);margin-bottom:14px;font-weight:600}
+.extra-card ul{display:flex;flex-direction:column;gap:9px}
+.extra-card ul li{font-size:.86rem;color:rgba(240,230,211,.65);padding-left:16px;position:relative}
+.extra-card ul li::before{content:'';position:absolute;left:0;top:9px;width:6px;height:1px;background:var(--crim)}
+
+/* ── VADĪTĀJI ── */
+.leaders-section{background:var(--burg)}
+.leader-card{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(36px,5vw,64px);align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(212,20,74,.15);border-radius:8px;padding:clamp(28px,4vw,48px);overflow:hidden;position:relative}
+.leader-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--crim),var(--gold))}
+.leader-img{border-radius:6px;overflow:hidden;aspect-ratio:3/4}
+.leader-img img{width:100%;height:100%;object-fit:cover}
+.leader-name{font-family:var(--fd);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:700;color:var(--cream);line-height:1.1;margin-bottom:6px}
+.leader-title{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.leader-body p{font-size:.92rem;color:rgba(240,230,211,.6);line-height:1.85;margin-bottom:12px;font-weight:300}
+.leader-feats{display:flex;flex-direction:column;gap:10px;margin-top:20px;padding-top:20px;border-top:1px solid rgba(212,20,74,.15)}
+.leader-feat{display:flex;align-items:flex-start;gap:12px}
+.leader-feat-icon{width:34px;height:34px;border-radius:4px;background:rgba(212,20,74,.15);color:var(--crim);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.leader-feat strong{display:block;font-size:.8rem;font-weight:700;color:var(--cream);margin-bottom:2px}
+.leader-feat span{font-size:.78rem;color:rgba(240,230,211,.5)}
+.leader-quote{margin-top:24px;padding:20px 22px;border-left:3px solid var(--gold);background:rgba(201,147,58,.08);border-radius:0 4px 4px 0}
+.leader-quote p{font-family:var(--fd);font-style:italic;font-size:1rem;color:rgba(240,230,211,.75);line-height:1.65}
+
+/* ── DEJU STILI ── */
+.styles-section{background:var(--cream2)}
+.styles-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:clamp(28px,4vw,44px)}
+.style-card{background:var(--burg);border-radius:6px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .3s var(--ease)}
+.style-card:hover{transform:translateY(-5px)}
+.style-card-bg{position:absolute;inset:0;background:linear-gradient(to top,rgba(30,10,18,.95) 0%,rgba(30,10,18,.3) 60%,transparent 100%)}
+.style-card-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;transition:transform .5s var(--ease),opacity .3s}
+.style-card:hover .style-card-img{transform:scale(1.07);opacity:.65}
+.style-card-body{position:relative;z-index:2;padding:18px 16px}
+.style-card-icon{font-size:1.4rem;color:var(--crim);margin-bottom:8px;display:block}
+.style-card-name{font-family:var(--fd);font-style:italic;font-size:1.05rem;font-weight:600;color:var(--cream);line-height:1.2;margin-bottom:4px}
+.style-card-age{font-size:.65rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(240,230,211,.45)}
+
+/* ── NODARBĪBU SARAKSTS ── */
+.schedule-section{background:var(--burg2)}
+.schedule-note{font-size:.85rem;color:rgba(240,230,211,.5);margin-top:16px;font-style:italic}
+.schedule-placeholder{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:clamp(28px,4vw,44px)}
+.day-col{background:rgba(255,255,255,.04);border:1px solid rgba(212,20,74,.12);border-radius:6px;overflow:hidden}
+.day-header{background:var(--crim);padding:10px;text-align:center;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.day-slots{display:flex;flex-direction:column;gap:4px;padding:8px}
+.slot{background:rgba(255,255,255,.06);border-radius:4px;padding:8px 10px}
+.slot-time{font-size:.68rem;font-weight:700;color:var(--gold);margin-bottom:2px}
+.slot-name{font-size:.72rem;color:rgba(240,230,211,.75);line-height:1.3}
+.slot-age{font-size:.62rem;color:rgba(240,230,211,.38);margin-top:2px}
+.slot.empty{background:transparent;border:1px dashed rgba(255,255,255,.05)}
+.slot.empty .slot-time{color:rgba(240,230,211,.2);font-size:.65rem}
+
+/* ── CENAS ── */
+.prices-section{background:var(--cream2)}
+.prices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vw,44px)}
+.price-card{background:var(--cream3);border-radius:8px;padding:28px 24px;position:relative;transition:transform .25s var(--ease),box-shadow .25s;border:2px solid transparent}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(30,10,18,.1)}
+.price-card.featured{background:var(--burg);border-color:var(--crim)}
+.price-card.featured::before{content:'Populārākais';position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--crim);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 14px;border-radius:100px;white-space:nowrap}
+.price-name{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--crim);margin-bottom:10px}
+.price-card.featured .price-name{color:var(--gold)}
+.price-amount{font-family:var(--fd);font-size:2.6rem;font-weight:700;color:var(--burg);line-height:1;margin-bottom:4px}
+.price-card.featured .price-amount{color:var(--cream)}
+.price-period{font-size:.78rem;color:var(--muted);margin-bottom:18px}
+.price-card.featured .price-period{color:rgba(240,230,211,.5)}
+.price-divider{height:1px;background:var(--cream3);margin-bottom:16px}
+.price-card.featured .price-divider{background:rgba(212,20,74,.2)}
+.price-features{display:flex;flex-direction:column;gap:9px;margin-bottom:22px}
+.price-feature{display:flex;align-items:center;gap:9px;font-size:.84rem;color:var(--ink)}
+.price-card.featured .price-feature{color:rgba(240,230,211,.75)}
+.price-feature i{color:var(--crim);font-size:.8rem;width:14px}
+.price-card.featured .price-feature i{color:var(--gold)}
+
+/* ── SASNIEGUMI ── */
+.achievements-section{background:var(--burg)}
+.ach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:clamp(28px,4vw,44px);background:rgba(212,20,74,.1);border-radius:6px;overflow:hidden}
+.ach-item{background:rgba(255,255,255,.03);padding:32px 24px;text-align:center;transition:background .2s}
+.ach-item:hover{background:rgba(212,20,74,.1)}
+.ach-num{font-family:var(--fd);font-size:clamp(2rem,4vw,3.2rem);font-weight:700;color:var(--crim);line-height:1;margin-bottom:6px}
+.ach-label{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(240,230,211,.5);line-height:1.4}
+
+/* ── DEJU ŠOVI ── */
+.shows-section{background:var(--cream2)}
+.shows-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(28px,4vw,44px)}
+.show-card{background:var(--burg);border-radius:6px;overflow:hidden;transition:transform .3s var(--ease)}
+.show-card:hover{transform:translateY(-4px)}
+.show-card-head{padding:22px 22px 14px;border-bottom:1px solid rgba(212,20,74,.15)}
+.show-card-icon{font-size:1.6rem;margin-bottom:10px;display:block}
+.show-card h3{font-family:var(--fd);font-style:italic;font-size:1.1rem;font-weight:600;color:var(--cream);line-height:1.2}
+.show-card-body{padding:14px 22px 22px}
+.show-card p{font-size:.82rem;color:rgba(240,230,211,.55);line-height:1.7;font-weight:300}
+.raiders-box{background:rgba(201,147,58,.08);border:1px solid rgba(201,147,58,.2);border-radius:6px;padding:clamp(24px,3vw,36px);margin-top:32px}
+.raiders-box h3{font-family:var(--fd);font-style:italic;font-size:1.4rem;font-weight:600;color:var(--gold);margin-bottom:16px}
+.raiders-list{display:flex;flex-direction:column;gap:10px}
+.raiders-list li{display:flex;align-items:flex-start;gap:12px;font-size:.86rem;color:rgba(240,230,211,.6);line-height:1.7}
+.raiders-list li i{color:var(--gold);margin-top:3px;flex-shrink:0}
+
+/* ── NOTEIKUMI ── */
+.rules-section{background:var(--cream3)}
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,60px);margin-top:clamp(28px,4vw,44px)}
+.rules-list{display:flex;flex-direction:column;gap:0}
+.rule-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(30,10,18,.08)}
+.rule-item:last-child{border-bottom:none}
+.rule-num{font-family:var(--fd);font-size:1.1rem;font-weight:700;color:var(--crim);flex-shrink:0;width:24px;padding-top:1px;opacity:.5}
+.rule-text{font-size:.85rem;color:var(--muted);line-height:1.7}
+.apgerbs-box{background:var(--burg);border-radius:6px;padding:clamp(22px,3vw,34px)}
+.apgerbs-box h3{font-family:var(--fd);font-style:italic;font-size:1.25rem;font-weight:600;color:var(--cream);margin-bottom:16px}
+.apgerbs-row{margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid rgba(212,20,74,.12)}
+.apgerbs-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.apgerbs-row strong{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.apgerbs-row span{font-size:.82rem;color:rgba(240,230,211,.6);line-height:1.6}
+
+/* ── GALERIJA ── */
+.gallery-section{background:var(--burg2)}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto;gap:8px;margin-top:clamp(28px,4vw,44px)}
+.gallery-item{border-radius:6px;overflow:hidden;position:relative;cursor:pointer;background:var(--burg3)}
+.gallery-item.tall{grid-row:span 2}
+.gallery-item.wide{grid-column:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;aspect-ratio:1/1;transition:transform .5s var(--ease),opacity .3s}
+.gallery-item.tall img{aspect-ratio:unset;height:100%}
+.gallery-item.wide img{aspect-ratio:2/1}
+.gallery-item:hover img{transform:scale(1.06);opacity:.85}
+.gallery-placeholder{width:100%;height:100%;min-height:180px;display:flex;align-items:center;justify-content:center;color:rgba(240,230,211,.15);font-size:1.5rem;background:var(--burg3);border-radius:6px}
+.gallery-note{text-align:center;margin-top:20px;font-size:.82rem;color:rgba(240,230,211,.4);font-style:italic}
+
+/* ── KONTAKTI ── */
+.contact-section{background:var(--cream2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(40px,6vw,80px);align-items:start}
+.contact-items{display:flex;flex-direction:column;gap:18px;margin-top:24px}
+.c-item{display:flex;align-items:flex-start;gap:14px}
+.c-icon{width:42px;height:42px;border-radius:4px;background:rgba(212,20,74,.1);color:var(--crim);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.c-item strong{display:block;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.c-item a,.c-item span{font-size:.92rem;color:var(--ink)}
+.c-item a:hover{color:var(--crim)}
+.contact-form-wrap{background:var(--burg);border-radius:8px;padding:clamp(24px,3vw,40px)}
+.f-group{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.f-group label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,230,211,.45)}
+.f-group input,.f-group select,.f-group textarea{width:100%;padding:11px 14px;background:rgba(255,255,255,.06);border:1px solid rgba(212,20,74,.2);border-radius:4px;font-family:var(--fb);font-size:.9rem;color:var(--cream);outline:none;transition:border-color .2s,background .2s;appearance:none}
+.f-group input::placeholder,.f-group textarea::placeholder{color:rgba(240,230,211,.25)}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{border-color:var(--crim);background:rgba(212,20,74,.06)}
+.f-group select option{background:var(--burg)}
+.f-group textarea{resize:vertical;min-height:100px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f-submit{width:100%;padding:13px;border-radius:4px;background:var(--crim);color:#fff;font-family:var(--fb);font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s,transform .2s;margin-top:4px}
+.f-submit:hover{background:var(--crim2);transform:translateY(-1px)}
+.f-success{display:none;text-align:center;padding:20px;background:rgba(212,20,74,.08);border:1px solid rgba(212,20,74,.3);border-radius:4px;margin-top:10px;color:var(--cream);font-size:.9rem}
+
+/* ── MĒS PIEDĀVĀJAM NAV ── */
+.piedavam-section{background:var(--burg3)}
+
+/* ── FOOTER ── */
+.footer{background:var(--burg);border-top:1px solid rgba(212,20,74,.15);padding-block:clamp(48px,6vw,72px)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-logo-main{font-family:var(--fd);font-style:italic;font-size:1.6rem;font-weight:700;color:var(--cream);display:block;margin-bottom:4px}
+.footer-logo-sub{font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--crim);display:block;margin-bottom:14px}
+.footer-brand p{font-size:.82rem;font-weight:300;color:rgba(240,230,211,.42);line-height:1.8;max-width:260px}
+.footer-col h5{font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(240,230,211,.3);margin-bottom:16px}
+.footer-col ul{display:flex;flex-direction:column;gap:9px}
+.footer-col ul a{font-size:.84rem;font-weight:300;color:rgba(240,230,211,.5);transition:color .2s}
+.footer-col ul a:hover{color:var(--crim)}
+.footer-bot{border-top:1px solid rgba(212,20,74,.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer-bot p{font-size:.73rem;color:rgba(240,230,211,.28)}
+.footer-bot a{font-size:.73rem;color:rgba(240,230,211,.28);transition:color .2s}
+.footer-bot a:hover{color:var(--crim)}
+
+/* ── BTT ── */
+.btt{position:fixed;bottom:22px;right:22px;width:44px;height:44px;border-radius:50%;background:var(--crim);color:#fff;border:none;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(212,20,74,.4);opacity:0;transform:translateY(14px);transition:opacity .25s,transform .25s,background .2s;z-index:100;pointer-events:none}
+.btt.show{opacity:1;transform:none;pointer-events:auto}
+.btt:hover{background:var(--crim2)}
+
+/* ── REVEAL ── */
+[data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-r].in{opacity:1;transform:none}
+[data-r][data-d="1"]{transition-delay:.1s}
+[data-r][data-d="2"]{transition-delay:.2s}
+[data-r][data-d="3"]{transition-delay:.3s}
+[data-r][data-d="4"]{transition-delay:.4s}
+[data-r][data-d="5"]{transition-delay:.5s}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .styles-grid{grid-template-columns:repeat(3,1fr)}
+  .ach-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .prices-grid{grid-template-columns:1fr 1fr}
+  .shows-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:768px){
+  .hamburger{display:flex}
+  .nav-links{position:fixed;inset:0;top:54px;background:rgba(30,10,18,.97);backdrop-filter:blur(20px);flex-direction:column;align-items:flex-start;padding:22px 18px 40px;transform:translateX(-100%);transition:transform .3s var(--ease);z-index:199}
+  .nav-links.open{transform:translateX(0)}
+  .nav-links a{width:100%;padding:13px 10px;font-size:.9rem;text-transform:none;border-bottom:1px solid rgba(212,20,74,.08);border-radius:0}
+  .nav-links .nav-cta{margin-left:0;margin-top:10px;text-align:center;border-radius:4px}
+  .about-intro-grid,.offer-grid,.leader-card,.contact-grid,.rules-grid{grid-template-columns:1fr}
+  .styles-grid{grid-template-columns:repeat(2,1fr)}
+  .prices-grid{grid-template-columns:1fr}
+  .shows-grid{grid-template-columns:1fr}
+  .ach-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .schedule-placeholder{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .hero-slash{display:none}
+}
+@media(max-width:480px){
+  .styles-grid{grid-template-columns:1fr 1fr}
+  .ach-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .schedule-placeholder{grid-template-columns:repeat(2,1fr)}
+  .footer-bot{flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="nav-logo">
+      <span class="nav-logo-main">Triumfs</span>
+      <span class="nav-logo-sub">Deju klubs · Ogre</span>
+    </a>
+    <nav class="nav-links" id="nav-links">
+      <a href="#par-mums">Par mums</a>
+      <a href="#deju-stili">Stili</a>
+      <a href="#piedavam">Mēs piedāvājam</a>
+      <a href="#saraksts">Saraksts</a>
+      <a href="#cenas">Cenas</a>
+      <a href="#galerija">Galerija</a>
+      <a href="#kontakti">Kontakti</a>
+      <a href="#kontakti" class="nav-cta">Pieteikties</a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Izvēlne"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=1600&q=80" alt="Dejas" loading="eager"/>
+  </div>
+  <div class="hero-slash"></div>
+  <div class="wrap hero-content">
+    <p class="hero-eyebrow">Deju klubs Ogrē kopš 2000. gada</p>
+    <h1>Dari to,<br/><em>ko mīli.</em></h1>
+    <p class="hero-tagline">Dejo. Augi. Esi savā elementā.</p>
+    <p class="hero-desc">Deju klubs "Triumfs" — vieta, kur visi stili satiekas. Bērni, pusaudži un pieaugušie. Ikvienam savs ceļš dejā.</p>
+    <div class="hero-actions">
+      <a href="#kontakti" class="btn btn-crim">Pierakstīties nodarbībai</a>
+      <a href="#par-mums" class="btn btn-outline-cream">Uzzināt vairāk</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="wrap hero-stats-in">
+      <div class="hstat"><strong>10+</strong><span>Gadi darbībā</span></div>
+      <div class="hstat"><strong>11</strong><span>Deju stili</span></div>
+      <div class="hstat"><strong>Bērni</strong><span>Pusaudži, pieaugušie</span></div>
+      <div class="hstat"><strong>Ogre</strong><span>Kultūras centrs</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAR MUMS -->
+<section class="about-section section" id="par-mums">
+  <div class="wrap">
+    <div class="about-intro-grid">
+      <div style="position:relative" data-r data-d="2">
+        <div class="about-img">
+          <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=700&q=80" alt="Deju klubs Triumfs" loading="lazy"/>
+          <div class="about-badge"><strong>10+</strong><span>Gadi pieredzes</span></div>
+        </div>
+      </div>
+      <div data-r>
+        <p class="lbl">Par deju klubu Triumfs</p>
+        <h2 class="h2">Mūsu durvis ir atvērtas <em>ikvienam</em></h2>
+        <br/>
+        <p class="body-p">Deju klubs "Triumfs" jau 10 gadus apvieno dažādu paaudžu un stilu dejotājus. Mēs piedāvājam kvalitatīvas nodarbības draudzīgā atmosfērā — gan tiem, kas vēlas veidot profesionālu karjeru deju sportā un šovbiznesā, gan tiem, kas meklē veselīgu, aktīvu atpūtu un jaunas emocijas.</p>
+        <p class="body-p">Mūsu durvis ir atvērtas ikvienam, neatkarīgi no vecuma vai sagatavotības līmeņa!</p>
+        <br/>
+        <p class="lbl">Kāpēc izvēlēties mūs?</p>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="why-icon"><i class="fa-solid fa-person-running"></i></div>
+            <h4>Fiziskā un estētiskā izaugsme</h4>
+            <p>Dejas palīdz iegūt slaidu, lokanu ķermeni, uzlabo stāju un kustību grāciju.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fa-solid fa-award"></i></div>
+            <h4>Profesionāli pasniedzēji</h4>
+            <p>Pieredzējušu treneru komanda, kas palīdzēs sasniegt tieši tavus mērķus.</p>
+          </div>
+          <div class="why-card">
+            <div class="why-icon"><i class="fa-solid fa-people-group"></i></div>
+            <h4>Kopiena</h4>
+            <p>Iespēja satikt domubiedrus un atklāt krāšņu deju pasauli, kas mainīs tavu ikdienu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PIEDĀVĀJUMS -->
+    <div class="offer-grid" data-r>
+      <div>
+        <p class="lbl">Deju kursi</p>
+        <h2 class="h2">Mūsu <em>piedāvājums</em></h2>
+        <br/>
+        <p class="body-p">Nodarbības bērniem, pusaudžiem un pieaugušajiem — grupās un individuāli.</p>
+        <div class="offer-list">
+          <div class="offer-item"><i class="fa-solid fa-trophy"></i>Sporta un balles dejas</div>
+          <div class="offer-item"><i class="fa-solid fa-heart"></i>Kāzu dejas (pirmā deja)</div>
+          <div class="offer-item"><i class="fa-solid fa-fire"></i>Salsa, Latino, Strip-plastika</div>
+          <div class="offer-item"><i class="fa-solid fa-music"></i>Hip-hop, džezs, modernā deja</div>
+          <div class="offer-item"><i class="fa-solid fa-star"></i>Brodvejas džezs</div>
+          <div class="offer-item"><i class="fa-solid fa-moon"></i>Austrumu un čigānu dejas</div>
+          <div class="offer-item"><i class="fa-solid fa-dumbbell"></i>Deju aerobika un karsējmeiteņu programma</div>
+        </div>
+      </div>
+      <div data-r data-d="2">
+        <p class="lbl">Papildpakalpojumi</p>
+        <h2 class="h2">Vēl <em>vairāk</em></h2>
+        <br/>
+        <div class="extra-card">
+          <h4>Ko mēs vēl piedāvājam</h4>
+          <ul>
+            <li>Dažādi deju šovi jūsu svinībām un pasākumiem</li>
+            <li>Tērpu noma deju un skatuves vajadzībām</li>
+            <li>Individuālas nodarbības pēc vienošanās</li>
+            <li>Kāzu deju apmācība pāriem</li>
+          </ul>
+        </div>
+        <br/>
+        <p class="body-p" style="font-style:italic;color:var(--crim);font-size:.95rem">Esi gatavs pārmaiņām? Nāc un dejo, attīsties un gūsti panākumus kopā ar "Triumfs"!</p>
+        <br/>
+        <a href="#kontakti" class="btn btn-crim">Pierakstīties →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VADĪTĀJI -->
+<section class="leaders-section section" id="vadītāji">
+  <div class="wrap">
+    <p class="lbl lbl-cream" data-r>Komanda</p>
+    <h2 class="h2 h2-light" data-r data-d="1">Mūsu <em>vadītāji</em></h2>
+    <br/><br/>
+    <div class="leader-card" data-r data-d="2">
+      <div class="leader-img">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=500&q=80" alt="Jekaterina Pihtina" loading="lazy"/>
+      </div>
+      <div class="leader-body">
+        <h2 class="leader-name">Jekaterina Pihtina</h2>
+        <p class="leader-title">Kluba dibinātāja un direktore</p>
+        <p>Jekaterina ir bijusī Latvijas izlases dejotāja, tagad — Latvijas Sporta Deju Federācijas sertificēta trenere. Ieguvusi bakalaura grādu mākslas zinībās un kultūras menedžmentā, kā arī maģistra grādu ekonomikā.</p>
+        <p>2000. gadā Jekaterina nodibināja sporta deju klubu "Triumfs". Viņas vadībā 2004. gadā klubs kļuva par pirmo Latvijā, kas atteicās no viena stila specializācijas un apvienoja visdažādākos deju virzienus.</p>
+        <div class="leader-feats">
+          <div class="leader-feat">
+            <div class="leader-feat-icon"><i class="fa-solid fa-medal"></i></div>
+            <div><strong>Profesionāls līmenis</strong><span>Izcilu koncertu un deju festivālu organizēšana uz prestižākajām Latvijas skatuvēm.</span></div>
+          </div>
+          <div class="leader-feat">
+            <div class="leader-feat-icon"><i class="fa-solid fa-palette"></i></div>
+            <div><strong>Radoša pieeja</strong><span>Oriģinālu deju uzvedumu horeogrāfija un perfekts stila izkopums.</span></div>
+          </div>
+          <div class="leader-feat">
+            <div class="leader-feat-icon"><i class="fa-solid fa-gem"></i></div>
+            <div><strong>Papildu atbalsts</strong><span>Dejotāja tēla izveide, tērpu modelēšana un šūšana.</span></div>
+          </div>
+        </div>
+        <div class="leader-quote">
+          <p>"Jekaterinas vadībā klubs jau 10 gadus ir kļuvis par atpazīstamu kvalitātes zīmi Latvijas deju industrijā, izceļoties ar augstu dejotāju meistarību un siltu, draudzīgu atmosfēru."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEJU STILI -->
+<section class="styles-section section" id="deju-stili">
+  <div class="wrap">
+    <p class="lbl" data-r>Ko mācāmies</p>
+    <h2 class="h2" data-r data-d="1">Deju <em>stili</em></h2>
+    <div class="styles-grid">
+      <div class="style-card" data-r>
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=400&q=70" alt="Baby dance" loading="lazy"/>
+        <div class="style-card-bg"></div>
+        <div class="style-card-body">
+          <span class="style-card-icon">🌟</span>
+          <p class="style-card-name">Baby Dance</p>
+          <p class="style-card-age">No 3,5 gadiem</p>
+        </div>
+      </div>
+      <div class="style-card" data-r data-d="1">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=400&q=70" alt="Sporta dejas" loading="lazy"/>
+        <div class="style-card-bg"></div>
+        <div class="style-card-body">
+          <span class="style-card-icon">🏆</span>
+          <p class="style-card-name">Sporta dejas</p>
+          <p class="style-card-age">Bērni un pieaugušie</p>
+        </div>
+      </div>
+      <div class="style-card" data-r data-d="2">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?w=400&q=70" alt="Balles dejas" loading="lazy"/>
+        <div class="style-card-bg"></div>
+        <div class="style-card-body">
+          <span class="style-card-icon">👑</span>
+          <p class="style-card-name">Balles dejas</p>
+          <p class="style-card-age">Pieaugušajiem</p>
+        </div>
+      </div>
+      <div class="style-card" data-r data-d="3">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=400&q=70" alt="Salsa un Latina" loading="lazy"/>
+        <div class="style-card-bg"></div>
+        <div class="style-card-body">
+          <span class="style-card-icon">🔥</span>
+          <p class="style-card-name">Salsa un Latina</p>
+          <p class="style-card-age">No 14 gadiem</p>
+        </div>
+      </div>
+      <div class="style-card" data-r>
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=400&q=70" alt="Kāzu deja" loading="lazy"/>
+        <div class="style-card-bg"></div>
+        <div class="style-card-body">
+          <span class="style-card-icon">💍</span>
+          <p class="style-card-name">Kāzu deja</p>
+          <p class="style-card-age">Pāri</p>
+        </div>
+      </div>
+      <div class="style-card" data-r data-d="1">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=400&q=70" alt="Brodvejs un džezs" loading="lazy"/>
+        <div class="style-card-bg"></div>
+        <div class="style-card-body">
+          <span class="style-card-icon">🎭</span>
+          <p class="style-card-name">Brodvejs un Džezs</p>
+          <p class="style-card-age">No 7 gadiem</p>
+        </div>
+      </div>
+      <div class="style-card" data-r data-d="2">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=400&q=70" alt="Austrumu dejas" loading="lazy"/>
+        <div class="style-card-bg"></div>
+        <div class="style-card-body">
+          <span class="style-card-icon">🌙</span>
+          <p class="style-card-name">Austrumu un Čigānu dejas</p>
+          <p class="style-card-age">No 14 gadiem</p>
+        </div>
+      </div>
+      <div class="style-card" data-r data-d="3">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?w=400&q=70" alt="Hip-hop" loading="lazy"/>
+        <div class="style-card-bg"></div>
+        <div class="style-card-body">
+          <span class="style-card-icon">🎤</span>
+          <p class="style-card-name">Hip-hop / Streetdance</p>
+          <p class="style-card-age">No 5 gadiem</p>
+        </div>
+      </div>
+      <div class="style-card" data-r>
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=400&q=70" alt="Striplastika" loading="lazy"/>
+        <div class="style-card-bg"></div>
+        <div class="style-card-body">
+          <span class="style-card-icon">✨</span>
+          <p class="style-card-name">Strip-plastika</p>
+          <p class="style-card-age">No 18 gadiem</p>
+        </div>
+      </div>
+      <div class="style-card" data-r data-d="1">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=400&q=70" alt="Karsējmeitenes" loading="lazy"/>
+        <div class="style-card-bg"></div>
+        <div class="style-card-body">
+          <span class="style-card-icon">📣</span>
+          <p class="style-card-name">Karsējmeitenes</p>
+          <p class="style-card-age">No 10 gadiem</p>
+        </div>
+      </div>
+      <div class="style-card" data-r data-d="2">
+        <img class="style-card-img" src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=400&q=70" alt="Popdance" loading="lazy"/>
+        <div class="style-card-bg"></div>
+        <div class="style-card-body">
+          <span class="style-card-icon">🎵</span>
+          <p class="style-card-name">Popdance</p>
+          <p class="style-card-age">No 6 gadiem</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MĒS PIEDĀVĀJAM -->
+<section class="piedavam-section section" id="piedavam">
+  <div class="wrap">
+    <p class="lbl lbl-cream" data-r>Mēs piedāvājam</p>
+    <h2 class="h2 h2-light" data-r data-d="1">Deju <em>šovi</em> un pasākumi</h2>
+    <br/>
+    <p class="body-p" style="color:rgba(240,230,211,.55);max-width:640px" data-r data-d="2">Šova deju grupa "Triumfs" jau vairāk nekā 5 gadus pārsteidz Latvijas skatītājus ar krāšņām programmām festivālos, korporatīvajos pasākumos, prezentācijās un privātās svinībās.</p>
+    <br/>
+    <div class="shows-grid">
+      <div class="show-card" data-r>
+        <div class="show-card-head">
+          <span class="show-card-icon">🎭</span>
+          <h3>Venetian Carnival</h3>
+        </div>
+        <div class="show-card-body"><p>Grezns mīlas stāsts vēsturiskā Venēcijas masku karnevāla noskaņās.</p></div>
+      </div>
+      <div class="show-card" data-r data-d="1">
+        <div class="show-card-head">
+          <span class="show-card-icon">🌴</span>
+          <h3>Viva la Cuba</h3>
+        </div>
+        <div class="show-card-body"><p>Karstasinīgi ritmi, krāšņi tērpi un Karību salu dzīvesprieks.</p></div>
+      </div>
+      <div class="show-card" data-r data-d="2">
+        <div class="show-card-head">
+          <span class="show-card-icon">🌊</span>
+          <h3>Ocean Magic</h3>
+        </div>
+        <div class="show-card-body"><p>Godalgots, pasakains zemūdens pasaules šovs ar hipnotizējošu horeogrāfiju.</p></div>
+      </div>
+      <div class="show-card" data-r>
+        <div class="show-card-head">
+          <span class="show-card-icon">🎉</span>
+          <h3>Brazīļu šovs</h3>
+        </div>
+        <div class="show-card-body"><p>Rio karnevāla temperaments, samba un Sambas karalienes izvirzīšana viesu vidū.</p></div>
+      </div>
+      <div class="show-card" data-r data-d="1">
+        <div class="show-card-head">
+          <span class="show-card-icon">🔥</span>
+          <h3>Čigānu šovs</h3>
+        </div>
+        <div class="show-card-body"><p>Maģiska mūzika, strauji plīvojoši svārki un Dienvidindijas ugunīgums.</p></div>
+      </div>
+      <div class="show-card" data-r data-d="2">
+        <div class="show-card-head">
+          <span class="show-card-icon">🌺</span>
+          <h3>Indijas Bollywood šovs</h3>
+        </div>
+        <div class="show-card-body"><p>Spilgts mīlas stāsts, eksotiskas Dievu pozas un indiešu kino šarms.</p></div>
+      </div>
+      <div class="show-card" data-r>
+        <div class="show-card-head">
+          <span class="show-card-icon">🌙</span>
+          <h3>Austrumu dejas</h3>
+        </div>
+        <div class="show-card-body"><p>Jutekliskas vēderdejas, noslēpumains rituāls ar svecēm un meistarklase viesiem.</p></div>
+      </div>
+      <div class="show-card" data-r data-d="1">
+        <div class="show-card-head">
+          <span class="show-card-icon">💃</span>
+          <h3>Burleskas un Kabarē šovi</h3>
+        </div>
+        <div class="show-card-body"><p>Parīzes bohēma, mežģīnes un flirts modernu popmūzikas hītu pavadījumā.</p></div>
+      </div>
+      <div class="show-card" data-r data-d="2">
+        <div class="show-card-head">
+          <span class="show-card-icon">🥁</span>
+          <h3>Afrikāņu šovs</h3>
+        </div>
+        <div class="show-card-body"><p>Mežonīgi bungu ritmi, rituāla dejas un iespaidīgi akrobātiskie triki.</p></div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:14px" data-r>
+      <p class="body-p" style="color:rgba(240,230,211,.5);font-size:.82rem">Elastīgs garums: no 15 min. (5–7 priekšnesumi) līdz 1 stundai · No 4 līdz 12 dejotājiem</p>
+    </div>
+
+    <!-- RAIDERS -->
+    <div class="raiders-box" data-r>
+      <h3>Šova deju grupas "Triumfs" raiders</h3>
+      <div class="raiders-list">
+        <li><i class="fa-solid fa-check"></i>Grimēšanas istaba, kas ir aizslēdzama un atrodas blakus uzstāšanās laukumam. Aprīkota ar spoguli, galdu, krēsliem, minerālūdeni un tēju.</li>
+        <li><i class="fa-solid fa-check"></i>Uzstāšanās laukuma izmēri — ne mazāki par 5 m garumā un 3 m platumā. Neuzstājas uz smiltīm, zāles vai slidenām virsmām.</li>
+        <li><i class="fa-solid fa-check"></i>Atskaņošanas aparatūra — CD formātā.</li>
+        <li><i class="fa-solid fa-check"></i>Apsardze — dejotāju drošības garantija viesizrādes laikā.</li>
+        <li><i class="fa-solid fa-check"></i>Vēlams nodrošināt ģenerālmēģinājumu ar skaņu un gaismas režisora klātbūtni.</li>
+        <li><i class="fa-solid fa-check"></i>Izmantojot foto un video materiālus reklāmā, obligāti jābūt norādītam deju studijas "Triumfs" logo.</li>
+      </div>
+      <br/>
+      <a href="tel:+37129264995" class="btn btn-gold">Pasūtīt šovu: +371 29264995</a>
+    </div>
+  </div>
+</section>
+
+<!-- NODARBĪBU SARAKSTS -->
+<section class="schedule-section section" id="saraksts">
+  <div class="wrap">
+    <p class="lbl lbl-cream" data-r>Nodarbību saraksts</p>
+    <h2 class="h2 h2-light" data-r data-d="1">Nedēļas <em>grafiks</em></h2>
+    <p class="body-p" style="color:rgba(240,230,211,.5);margin-top:10px" data-r data-d="2">Sazinies ar mums, lai iegūtu aktuālo nodarbību sarakstu un pieteiktos piemērotākajā grupā.</p>
+    <div class="schedule-placeholder" data-r data-d="2">
+      <div class="day-col">
+        <div class="day-header">Pirmdiena</div>
+        <div class="day-slots">
+          <div class="slot"><div class="slot-time">10:00</div><div class="slot-name">Baby Dance</div><div class="slot-age">3,5–5 gadi</div></div>
+          <div class="slot"><div class="slot-time">17:00</div><div class="slot-name">Hip-hop</div><div class="slot-age">6–9 gadi</div></div>
+          <div class="slot"><div class="slot-time">18:00</div><div class="slot-name">Salsa</div><div class="slot-age">Pieaugušie</div></div>
+          <div class="slot"><div class="slot-time">19:00</div><div class="slot-name">Sporta dejas</div><div class="slot-age">No 10 gadiem</div></div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-header">Otrdiena</div>
+        <div class="day-slots">
+          <div class="slot"><div class="slot-time">16:00</div><div class="slot-name">Brodvejs</div><div class="slot-age">7–12 gadi</div></div>
+          <div class="slot"><div class="slot-time">17:30</div><div class="slot-name">Austrumu dejas</div><div class="slot-age">No 14 gadiem</div></div>
+          <div class="slot"><div class="slot-time">19:00</div><div class="slot-name">Balles dejas</div><div class="slot-age">Pieaugušie</div></div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-header">Trešdiena</div>
+        <div class="day-slots">
+          <div class="slot"><div class="slot-time">10:00</div><div class="slot-name">Baby Dance</div><div class="slot-age">3,5–5 gadi</div></div>
+          <div class="slot"><div class="slot-time">17:00</div><div class="slot-name">Popdance</div><div class="slot-age">6–10 gadi</div></div>
+          <div class="slot"><div class="slot-time">18:00</div><div class="slot-name">Karsējmeitenes</div><div class="slot-age">No 10 gadiem</div></div>
+          <div class="slot"><div class="slot-time">19:00</div><div class="slot-name">Strip-plastika</div><div class="slot-age">No 18 gadiem</div></div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-header">Ceturtdiena</div>
+        <div class="day-slots">
+          <div class="slot"><div class="slot-time">16:00</div><div class="slot-name">Hip-hop</div><div class="slot-age">10–15 gadi</div></div>
+          <div class="slot"><div class="slot-time">17:30</div><div class="slot-name">Sporta dejas</div><div class="slot-age">Pieaugušie</div></div>
+          <div class="slot"><div class="slot-time">19:00</div><div class="slot-name">Latina</div><div class="slot-age">Pieaugušie</div></div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-header">Piektdiena</div>
+        <div class="day-slots">
+          <div class="slot"><div class="slot-time">16:00</div><div class="slot-name">Baby Dance</div><div class="slot-age">3,5–5 gadi</div></div>
+          <div class="slot"><div class="slot-time">17:00</div><div class="slot-name">Brodvejs</div><div class="slot-age">No 12 gadiem</div></div>
+          <div class="slot"><div class="slot-time">18:30</div><div class="slot-name">Kāzu deja</div><div class="slot-age">Pāri</div></div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-header">Sestdiena</div>
+        <div class="day-slots">
+          <div class="slot"><div class="slot-time">10:00</div><div class="slot-name">Sporta dejas</div><div class="slot-age">Bērni</div></div>
+          <div class="slot"><div class="slot-time">11:30</div><div class="slot-name">Deju aerobika</div><div class="slot-age">Pieaugušie</div></div>
+          <div class="slot empty"><div class="slot-time">—</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="schedule-note" style="color:rgba(240,230,211,.4)" data-r>* Saraksts ir orientējošs. Sazinieties ar mums, lai iegūtu aktuālo grafiku.</p>
+  </div>
+</section>
+
+<!-- CENAS -->
+<section class="prices-section section" id="cenas">
+  <div class="wrap">
+    <p class="lbl" data-r>Cenas</p>
+    <h2 class="h2" data-r data-d="1">Nodarbību <em>tarifi</em></h2>
+    <div class="prices-grid">
+      <div class="price-card" data-r>
+        <p class="price-name">Izmēģinājuma nodarbība</p>
+        <p class="price-amount">Iekļauta</p>
+        <p class="price-period">abonementā (iegādājoties tajā pašā dienā)</p>
+        <div class="price-divider"></div>
+        <div class="price-features">
+          <div class="price-feature"><i class="fa-solid fa-check"></i>Viena nodarbība bez maksas</div>
+          <div class="price-feature"><i class="fa-solid fa-check"></i>Jebkurā stilā</div>
+          <div class="price-feature"><i class="fa-solid fa-check"></i>Jebkurā vecuma grupā</div>
+        </div>
+        <a href="#kontakti" class="btn btn-outline-dark" style="width:100%;justify-content:center">Pieteikties →</a>
+      </div>
+      <div class="price-card featured" data-r data-d="1">
+        <p class="price-name">Abonements</p>
+        <p class="price-amount" style="color:var(--cream)">8</p>
+        <p class="price-period">nodarbības</p>
+        <div class="price-divider"></div>
+        <div class="price-features">
+          <div class="price-feature"><i class="fa-solid fa-check"></i>8 nodarbības vienā grupā</div>
+          <div class="price-feature"><i class="fa-solid fa-check"></i>Personīgs — nav nododams</div>
+          <div class="price-feature"><i class="fa-solid fa-check"></i>Maksājums līdz 15. datumam</div>
+          <div class="price-feature"><i class="fa-solid fa-check"></i>Nodarbības nomaiņa — ar saskaņojumu</div>
+        </div>
+        <a href="#kontakti" class="btn btn-crim" style="width:100%;justify-content:center">Pieteikties →</a>
+      </div>
+      <div class="price-card" data-r data-d="2">
+        <p class="price-name">Individuālās nodarbības</p>
+        <p class="price-amount">Pēc vienošanās</p>
+        <p class="price-period">individuāli ar treneri</p>
+        <div class="price-divider"></div>
+        <div class="price-features">
+          <div class="price-feature"><i class="fa-solid fa-check"></i>Individuāla programma</div>
+          <div class="price-feature"><i class="fa-solid fa-check"></i>Ērts laiks</div>
+          <div class="price-feature"><i class="fa-solid fa-check"></i>Kāzu deja — pāriem</div>
+        </div>
+        <a href="#kontakti" class="btn btn-outline-dark" style="width:100%;justify-content:center">Jautāt →</a>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.82rem;color:var(--muted);margin-top:20px;font-style:italic" data-r>Precīzas cenas — sazinies ar mums pa tālruni vai e-pastu.</p>
+  </div>
+</section>
+
+<!-- SASNIEGUMI -->
+<section class="achievements-section section" id="sasniegumi">
+  <div class="wrap">
+    <p class="lbl lbl-cream" data-r>Mūsu sasniegumi</p>
+    <h2 class="h2 h2-light" data-r data-d="1">Lepojamies ar <em>rezultātiem</em></h2>
+    <div class="ach-grid">
+      <div class="ach-item" data-r>
+        <div class="ach-num">2000</div>
+        <div class="ach-label">Dibināšanas gads</div>
+      </div>
+      <div class="ach-item" data-r data-d="1">
+        <div class="ach-num">2004</div>
+        <div class="ach-label">Pirmie Latvijā — visi stili zem viena jumta</div>
+      </div>
+      <div class="ach-item" data-r data-d="2">
+        <div class="ach-num">5+</div>
+        <div class="ach-label">Gadi šova deju grupas darbībā</div>
+      </div>
+      <div class="ach-item" data-r data-d="3">
+        <div class="ach-num">11</div>
+        <div class="ach-label">Dažādi deju stili un programmas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOTEIKUMI -->
+<section class="rules-section section" id="noteikumi">
+  <div class="wrap">
+    <p class="lbl" data-r>Kārtība</p>
+    <h2 class="h2" data-r data-d="1">Iekšējās kārtības <em>noteikumi</em></h2>
+    <div class="rules-grid">
+      <div class="rules-list" data-r data-d="1">
+        <div class="rule-item"><div class="rule-num">1</div><div class="rule-text">Dejotājam uz nodarbību jāierodas laicīgi — ne vēlāk kā 10 minūtes pirms sākuma.</div></div>
+        <div class="rule-item"><div class="rule-num">2</div><div class="rule-text">Ieeja deju zālēs virsdrēbēs un bez maiņas apaviem ir stingri aizliegta.</div></div>
+        <div class="rule-item"><div class="rule-num">3</div><div class="rule-text">Nodarbības ilgums: 55 minūtes.</div></div>
+        <div class="rule-item"><div class="rule-num">4</div><div class="rule-text">Nodarbību laikā aizliegts sarunāties, lietot tālruņus un košļāt gumiju.</div></div>
+        <div class="rule-item"><div class="rule-num">5</div><div class="rule-text">Mobilajiem tālruņiem jābūt klusuma režīmā visas nodarbības laikā.</div></div>
+        <div class="rule-item"><div class="rule-num">6</div><div class="rule-text">Nodarbības ir slēgtas trešajām personām (izņemot bērniem 3,5–6 g. un atvērtās nodarbības katra mēneša pirmajā nedēļā).</div></div>
+        <div class="rule-item"><div class="rule-num">7</div><div class="rule-text">Par kavējumu jāpaziņo vismaz 2 stundas pirms nodarbības pa tālruni vai e-pastu.</div></div>
+        <div class="rule-item"><div class="rule-num">8</div><div class="rule-text">Apmaksa — pirms nodarbību sākuma. Ikmēneša maksājums — līdz 15. datumam.</div></div>
+        <div class="rule-item"><div class="rule-num">9</div><div class="rule-text">Abonements — 8 nodarbībām. Ir personīgs un nav nododams citai personai.</div></div>
+        <div class="rule-item"><div class="rule-num">10</div><div class="rule-text">Izmēģinājuma nodarbība iekļauta cenā tikai tad, ja abonements iegādāts tajā pašā dienā.</div></div>
+        <div class="rule-item"><div class="rule-num">11</div><div class="rule-text">Bojājumu gadījumā vainīgajam ir pienākums atlīdzināt radītos zaudējumus.</div></div>
+        <div class="rule-item"><div class="rule-num">12</div><div class="rule-text">Apmaksa apliecina klienta piekrišanu visiem noteikumiem un uzliek pienākumu tos ievērot.</div></div>
+      </div>
+      <div data-r data-d="2">
+        <div class="apgerbs-box">
+          <h3>Prasības treniņu apģērbam</h3>
+          <p style="font-size:.82rem;color:rgba(240,230,211,.5);margin-bottom:18px;line-height:1.7">Ģērbieties ērtā, elastīgā apģērbā — brīvas bikses, tops, T-krekls vai bodijs (vingrošanas triko).</p>
+          <div class="apgerbs-row">
+            <strong>Etniskajām, džeza un modernajām dejām</strong>
+            <span>Džeza apavi, baleta čības vai neslīdošas zeķes</span>
+          </div>
+          <div class="apgerbs-row">
+            <strong>Sarīkojumu dejām, Salsai, Brodvejas džezam</strong>
+            <span>Speciālas deju kurpes</span>
+          </div>
+          <div class="apgerbs-row">
+            <strong>Hip-hopam, aerobikai, karsējmeiteņu programmai</strong>
+            <span>Sporta apavi (kedas vai botas)</span>
+          </div>
+          <div class="apgerbs-row">
+            <strong>Ūdens</strong>
+            <span>Neaizmirstiet paņemt līdzi pudeli ūdens — enerģiskie ritmi liks svīst!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIJA -->
+<section class="gallery-section section" id="galerija">
+  <div class="wrap">
+    <p class="lbl lbl-cream" data-r>Galerija</p>
+    <h2 class="h2 h2-light" data-r data-d="1">Mūsu <em>momenti</em></h2>
+    <div class="gallery-grid" data-r data-d="2">
+      <div class="gallery-item tall">
+        <img src="https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=600&q=75" alt="Deju klubs Triumfs" loading="lazy"/>
+      </div>
+      <div class="gallery-item wide">
+        <img src="https://images.unsplash.com/photo-1547153760-18fc86324498?w=800&q=75" alt="Nodarbība" loading="lazy"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?w=400&q=75" alt="Šovs" loading="lazy"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=400&q=75" alt="Salsa" loading="lazy"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1504609813442-a8924e83f76e?w=400&q=75" alt="Džezs" loading="lazy"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1535525153412-5a42439a210d?w=400&q=75" alt="Hip-hop" loading="lazy"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1506630448388-4e683c67ddb0?w=400&q=75" alt="Austrumu dejas" loading="lazy"/>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=400&q=75" alt="Pāru deja" loading="lazy"/>
+      </div>
+    </div>
+    <p class="gallery-note" data-r>Vairāk bildes atrodamas mūsu <a href="https://www.facebook.com" style="color:var(--crim);font-style:normal" target="_blank">Facebook lapā</a></p>
+  </div>
+</section>
+
+<!-- KONTAKTI -->
+<section class="contact-section section" id="kontakti">
+  <div class="wrap contact-grid">
+    <div data-r>
+      <p class="lbl">Sazinies ar mums</p>
+      <h2 class="h2">Piesakies <em>nodarbībai</em></h2>
+      <p class="body-p" style="margin-top:10px">Aizpildi formu vai sazinies ar mums tieši. Atbildēsim drīzumā un palīdzēsim izvēlēties piemērotāko deju stilu un grupas laiku.</p>
+      <div class="contact-items">
+        <div class="c-item">
+          <div class="c-icon"><i class="fa-solid fa-phone"></i></div>
+          <div><strong>Tālrunis</strong><a href="tel:+37129264995">+371 29264995</a></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div><strong>E-pasts</strong><a href="mailto:info@triumfsdance.lv">info@triumfsdance.lv</a></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <div><strong>Adrese</strong><span>Brīvības iela 15, Ogre<br/>Ogres kultūras centrs</span></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><i class="fa-solid fa-clock"></i></div>
+          <div><strong>Darba laiks</strong><span>P–Pk: 16:00–21:00<br/>Se: 10:00–14:00</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap" data-r data-d="2">
+      <form id="cform" novalidate>
+        <div class="f-row">
+          <div class="f-group">
+            <label>Vārds, uzvārds *</label>
+            <input type="text" placeholder="Jānis Bērziņš" required/>
+          </div>
+          <div class="f-group">
+            <label>Tālrunis</label>
+            <input type="tel" placeholder="+371 20 000 000"/>
+          </div>
+        </div>
+        <div class="f-group">
+          <label>E-pasts *</label>
+          <input type="email" placeholder="janis@example.lv" required/>
+        </div>
+        <div class="f-group">
+          <label>Deju stils</label>
+          <select>
+            <option value="">Izvēlieties stilu...</option>
+            <option>Baby Dance (3,5–6 g.)</option>
+            <option>Sporta dejas</option>
+            <option>Balles dejas</option>
+            <option>Salsa / Latina</option>
+            <option>Kāzu deja</option>
+            <option>Brodvejs un Džezs</option>
+            <option>Austrumu un Čigānu dejas</option>
+            <option>Hip-hop / Streetdance</option>
+            <option>Strip-plastika</option>
+            <option>Karsējmeitenes</option>
+            <option>Popdance</option>
+            <option>Deju šovs pasākumam</option>
+            <option>Vēl neesmu izlēmis/usi</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label>Jautājums vai komentārs</label>
+          <textarea placeholder="Pastāstiet vairāk par sevi, vecumu, iepriekšējo pieredzi..." rows="4"></textarea>
+        </div>
+        <button type="submit" class="f-submit" id="fsub">Nosūtīt pieteikumu</button>
+        <div class="f-success" id="fsuc">✓ Pieteikums saņemts! Sazināsimies ar jums tuvākajā laikā.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="footer-logo-main">Triumfs</span>
+        <span class="footer-logo-sub">Deju klubs · Ogre</span>
+        <p>Deju klubs "Triumfs" — vieta, kur visi stili satiekas kopš 2000. gada. Ogres kultūras centrā, Brīvības ielā 15.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Deju stili</h5>
+        <ul>
+          <li><a href="#deju-stili">Baby Dance</a></li>
+          <li><a href="#deju-stili">Sporta dejas</a></li>
+          <li><a href="#deju-stili">Salsa un Latina</a></li>
+          <li><a href="#deju-stili">Hip-hop</a></li>
+          <li><a href="#deju-stili">Austrumu dejas</a></li>
+          <li><a href="#deju-stili">Visi stili →</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Klubs</h5>
+        <ul>
+          <li><a href="#par-mums">Par mums</a></li>
+          <li><a href="#piedavam">Deju šovi</a></li>
+          <li><a href="#saraksts">Nodarbību saraksts</a></li>
+          <li><a href="#cenas">Cenas</a></li>
+          <li><a href="#noteikumi">Noteikumi</a></li>
+          <li><a href="#galerija">Galerija</a></li>
+          <li><a href="#kontakti">Kontakti</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p>© 2026 Deju klubs "Triumfs". Visas tiesības aizsargātas.</p>
+      <div style="display:flex;gap:16px">
+        <a href="tel:+37129264995">+371 29264995</a>
+        <a href="mailto:info@triumfsdance.lv">info@triumfsdance.lv</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button class="btt" id="btt" aria-label="Uz augšu"><i class="fa-solid fa-chevron-up"></i></button>
+
+<script>
+'use strict';
+const nav=document.getElementById('nav');
+const hbg=document.getElementById('hamburger');
+const nl=document.getElementById('nav-links');
+const btt=document.getElementById('btt');
+
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>70);
+  btt.classList.toggle('show',window.scrollY>600);
+},{passive:true});
+
+hbg.addEventListener('click',()=>{
+  const o=nl.classList.toggle('open');
+  hbg.classList.toggle('open',o);
+  document.body.style.overflow=o?'hidden':'';
+});
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  nl.classList.remove('open');hbg.classList.remove('open');document.body.style.overflow='';
+}));
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const id=a.getAttribute('href');
+    if(id==='#')return;
+    const t=document.querySelector(id);
+    if(!t)return;
+    e.preventDefault();
+    window.scrollTo({top:t.offsetTop-56,behavior:'smooth'});
+  });
+});
+
+btt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('[data-r]').forEach(el=>ro.observe(el));
+
+document.getElementById('cform').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=document.getElementById('fsub');
+  btn.textContent='Nosūta...';btn.disabled=true;
+  await new Promise(r=>setTimeout(r,1400));
+  btn.style.display='none';
+  document.getElementById('fsuc').style.display='block';
+  e.target.reset();
+  setTimeout(()=>{btn.style.display='';btn.disabled=false;btn.textContent='Nosūtīt pieteikumu';document.getElementById('fsuc').style.display='none';},7000);
+});
+</script>
+</body>
+</html>
